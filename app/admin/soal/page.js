@@ -7,8 +7,8 @@ export default function AdminPage() {
     paketId: "",
     kategoriId: "",
     soal: "",
-    opsi: ["", "", "", ""], // Menyimpan opsi A, B, C, D
-    jawabanBenar: "", // This will store the index of the correct answer
+    opsi: ["", "", "", ""],
+    jawabanBenar: "",
     gambarUrl: "",
   });
 
@@ -19,14 +19,11 @@ export default function AdminPage() {
   const [globalData, setglobalData] = useState([]);
   const [method, setmethod] = useState("POST");
 
-  // Fetch data for paket and kategori options
   useEffect(() => {
     const fetchItems = async () => {
       const soalRes = await fetch("/api/items?collectionName=soal");
       const soalData = await soalRes.json();
       setglobalData(soalData);
-
-      console.log(soalData);
 
       const paketRes = await fetch("/api/items?collectionName=paketSoal");
       const paketData = await paketRes.json();
@@ -45,15 +42,15 @@ export default function AdminPage() {
       paketId: "",
       kategoriId: "",
       soal: "",
-      opsi: ["", "", "", ""], // Reset opsi array
-      jawabanBenar: "", // Reset jawabanBenar
+      opsi: ["", "", "", ""],
+      jawabanBenar: "",
       gambarUrl: "",
     });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (method == "POST") {
+    if (method === "POST") {
       const res = await fetch("/api/soal", {
         method: "POST",
         body: JSON.stringify(form),
@@ -63,11 +60,12 @@ export default function AdminPage() {
         setIsPostData(!isPostData);
       }
     } else {
-      getid &&
-        (await fetch(`/api/soal?id=${getid}`, {
+      if (getid) {
+        await fetch(`/api/soal?id=${getid}`, {
           method: "PATCH",
           body: JSON.stringify(form),
-        }));
+        });
+      }
       reset();
       setIsPostData(!isPostData);
     }
@@ -87,7 +85,6 @@ export default function AdminPage() {
     return String.fromCharCode(65 + nomor);
   };
 
-  // Function to start editing
   const startEditing = (item) => {
     setgetid(item.id);
     setForm({
@@ -105,7 +102,6 @@ export default function AdminPage() {
     await fetch(`/api/akses/data?model=soal&&id=${id}`, {
       method: "DELETE",
     });
-
     setIsPostData(!isPostData);
   };
 
@@ -113,15 +109,16 @@ export default function AdminPage() {
     <div className="container">
       <form onSubmit={handleSubmit}>
         <div className="grid gap-6 mb-6 md:grid-cols-2">
-          {/* Paket ID */}
           <div>
-            <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+            <label className="block mb-2 text-sm font-medium">
               Paket ID
             </label>
             <select
               value={form.paketId}
-              onChange={(e) => setForm({ ...form, paketId: e.target.value })}
-              className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              onChange={(e) =>
+                setForm({ ...form, paketId: e.target.value })
+              }
+              className="border rounded-lg w-full p-2.5"
               required
             >
               <option value="">Select Paket</option>
@@ -133,15 +130,16 @@ export default function AdminPage() {
             </select>
           </div>
 
-          {/* Kategori ID */}
           <div>
-            <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+            <label className="block mb-2 text-sm font-medium">
               Kategori ID
             </label>
             <select
               value={form.kategoriId}
-              onChange={(e) => setForm({ ...form, kategoriId: e.target.value })}
-              className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              onChange={(e) =>
+                setForm({ ...form, kategoriId: e.target.value })
+              }
+              className="border rounded-lg w-full p-2.5"
               required
             >
               <option value="">Select Kategori</option>
@@ -156,161 +154,128 @@ export default function AdminPage() {
 
         {/* Soal */}
         <div className="mb-6">
-          <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+          <label className="block mb-2 text-sm font-medium">
             Soal
           </label>
-          <input
-            type="text"
+          <textarea
             value={form.soal}
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            placeholder="Soal"
-            onChange={(e) => setForm({ ...form, soal: e.target.value })}
+            onChange={(e) =>
+              setForm({ ...form, soal: e.target.value })
+            }
+            className="border rounded-lg w-full p-2.5 resize-y"
+            rows={5}
+            placeholder="Tulis soal di sini..."
             required
           />
         </div>
 
         {/* Opsi */}
         <div className="mb-6">
-          <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+          <label className="block mb-2 text-sm font-medium">
             Opsi
           </label>
           {form.opsi.map((opsi, index) => (
-            <div key={index} className="mb-2">
-              <input
-                type="text"
-                value={opsi}
-                className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                placeholder={`Opsi ${String.fromCharCode(65 + index)}`}
-                onChange={(e) => handleOpsiChange(index, e.target.value)}
-                required
-              />
-            </div>
+            <textarea
+              key={index}
+              value={opsi}
+              onChange={(e) =>
+                handleOpsiChange(index, e.target.value)
+              }
+              className="border rounded-lg w-full p-2.5 mb-2 resize-y"
+              rows={2}
+              placeholder={`Opsi ${String.fromCharCode(65 + index)}`}
+              required
+            />
           ))}
         </div>
 
-        {/* Jawaban Benar (Select berdasarkan opsi) */}
+        {/* Jawaban */}
         <div className="mb-6">
-          <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+          <label className="block mb-2 text-sm font-medium">
             Jawaban Benar
           </label>
           <select
             value={form.jawabanBenar}
             onChange={handleJawabanBenarChange}
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            className="border rounded-lg w-full p-2.5"
             required
           >
-            <option value="">Select Jawaban Benar</option>
+            <option value="">Pilih Jawaban</option>
             {form.opsi.map((_, index) => (
               <option key={index} value={index}>
-                {String.fromCharCode(65 + index)} {/* Display A, B, C, D */}
+                {String.fromCharCode(65 + index)}
               </option>
             ))}
           </select>
         </div>
 
-        {/* Gambar URL */}
+        {/* Gambar */}
         <div className="mb-6">
-          <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+          <label className="block mb-2 text-sm font-medium">
             Gambar URL
           </label>
           <input
             type="text"
             value={form.gambarUrl}
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            placeholder="Gambar URL (Opsional)"
-            onChange={(e) => setForm({ ...form, gambarUrl: e.target.value })}
+            onChange={(e) =>
+              setForm({ ...form, gambarUrl: e.target.value })
+            }
+            className="border rounded-lg w-full p-2.5"
+            placeholder="Opsional"
           />
         </div>
 
-        <button
-          type="submit"
-          className="text-white cursor-pointer bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-        >
+        <button className="bg-blue-600 text-white px-5 py-2 rounded-lg">
           Submit
         </button>
       </form>
 
-      <div className="block overflow-x-auto whitespace-normal my-8">
-        <div>
-          <table id="default-table" className="mt-10 w-full">
-            <thead>
-              <tr>
-                <th scope="col" className="px-2 py-2 border ">
-                  No
-                </th>
-                {columns.map((col, i) => (
-                  <th
-                    key={i}
-                    scope="col"
-                    className="px-6 py-3 border whitespace-nowrap"
-                  >
-                    {col.label}
-                  </th>
-                ))}
+      {/* Table */}
+      <div className="mt-10 overflow-x-auto">
+        <table className="w-full border">
+          <thead>
+            <tr>
+              <th>No</th>
+              {columns.map((col, i) => (
+                <th key={i}>{col.label}</th>
+              ))}
+              <th>Actions</th>
+            </tr>
+          </thead>
 
-                <th scope="col" className="px-6 py-3 border text-nowrap">
-                  Actions
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {globalData.map((item, i) => (
-                <tr key={item.id}>
-                  <td className="border">
-                    <div className=" flex justify-center items-center">
-                      {i + 1}
-                    </div>
-                  </td>
-                  {columns.map((col, i) => (
-                    <td key={i} className="border p-2  ">
-                      {col.key === "imageUrl" ? (
-                        item.imageUrl ? (
-                          <Image
-                            src={item.imageUrl}
-                            alt={item.name}
-                            width={50}
-                            height={100}
-                          />
-                        ) : (
-                          "No image"
-                        )
-                      ) : col.key === "opsi" ? (
-                        item[col.key].map((e, j) => (
-                          <div className="w-96" key={j}>
-                            {nomorKeAbjad(j)} {"."} {e} <br />
+          <tbody>
+            {globalData.map((item, i) => (
+              <tr key={item.id}>
+                <td>{i + 1}</td>
+
+                {columns.map((col, j) => (
+                  <td key={j}>
+                    {col.key === "opsi"
+                      ? item.opsi.map((e, k) => (
+                          <div key={k}>
+                            {nomorKeAbjad(k)}. {e}
                           </div>
                         ))
-                      ) : col.key === "jawabanBenar" ? (
-                        <div className=" text-center">
-                          {nomorKeAbjad(parseInt(item[col.key]))}
-                        </div>
-                      ) : col.key === "soal" ? (
-                        <div className="w-96">{item[col.key]}</div>
-                      ) : (
-                        item[col.key]
-                      )}
-                    </td>
-                  ))}
-
-                  <td className="border p-2 whitespace-nowrap">
-                    <button
-                      onClick={() => startEditing(item)}
-                      className="bg-green-500 text-white p-2 mr-2 cursor-pointer"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      onClick={() => handleDeleteItem(item.id, item.gambarUrl)}
-                      className="bg-red-500 text-white p-2 mr-2 cursor-pointer"
-                    >
-                      Delete
-                    </button>
+                      : col.key === "jawabanBenar"
+                      ? nomorKeAbjad(parseInt(item[col.key]))
+                      : item[col.key]}
                   </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                ))}
+
+                <td>
+                  <button onClick={() => startEditing(item)}>
+                    Edit
+                  </button>
+                  <button
+                    onClick={() => handleDeleteItem(item.id)}
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );

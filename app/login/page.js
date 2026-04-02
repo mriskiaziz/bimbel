@@ -5,9 +5,10 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
 export default function Page() {
-  const [email, setemail] = useState();
-  const [password, setpassword] = useState();
-  const [showpassword, setshowpassword] = useState(false);
+  // ✅ kasih default value string kosong
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const router = useRouter();
@@ -15,8 +16,9 @@ export default function Page() {
   const handleSignIn = async (e) => {
     e.preventDefault();
 
-    setLoading(true);
     if (email != "" && password != "") {
+      setLoading(true);
+
       try {
         const res = await signIn("credentials", {
           email,
@@ -24,104 +26,92 @@ export default function Page() {
           redirect: false,
         });
 
-        if (res.error) {
+        console.log(res);
+        
+
+        if (res?.error) {
           alert("Email dan Password Salah!!!");
-          setLoading(false);
-          return;
         } else {
-          router.push(`/admin`);
-          setLoading(false);
+          router.push("/admin");
         }
       } catch (error) {
-        alert(error);
+        alert("Terjadi error");
+        console.log(error);
+      } finally {
         setLoading(false);
       }
     } else {
-      alert("Email and Password is null");
-      setLoading(false);
+      setError("Harap Isi Semua Bagian");
     }
   };
 
   return (
-    <div>
-      <section className="bg-slate-300 w-full h-screen ">
-        <div className="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
-          <a
-            href="#"
-            className="flex items-center mb-6 text-2xl font-semibold text-gray-900 "
-          >
-            Welcome To Login Page
-          </a>
-          <div className="w-full bg-white rounded-lg shadow  md:mt-0 sm:max-w-md xl:p-0 ">
-            <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
-              <h1 className="flex justify-center mb-12 text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl ">
-                Form Login
-              </h1>
-              <form className="space-y-4 md:space-y-6" onSubmit={handleSignIn}>
-                <div>
-                  <label className="block mb-2 text-sm font-medium text-gray-900 ">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    id="email"
-                    className="bg-gray-50 border border-gray-300 text-gray-900 rounded-lg focus:ring-blue-600 focus:border-blue-600 block w-full p-2.5 "
-                    placeholder="name@company.com"
-                    required={true}
-                    onChange={(e) => {
-                      setemail(e.target.value);
-                    }}
-                    autoComplete="email"
-                  />
-                </div>
-                <div>
-                  <label className="block mb-2 text-sm font-medium text-gray-900 ">
-                    Password
-                  </label>
-                  <input
-                    type={showpassword ? "text" : "password"}
-                    name="password"
-                    id="password"
-                    placeholder="••••••••"
-                    className="bg-gray-50 border border-gray-300 text-gray-900 rounded-lg focus:ring-blue-600 focus:border-blue-600 block w-full p-2.5 "
-                    required={true}
-                    onChange={(e) => {
-                      setpassword(e.target.value);
-                    }}
-                    autoComplete="password"
-                  />
-                </div>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-start">
-                    <div className="flex items-center h-5">
-                      <input
-                        id="remember"
-                        type="checkbox"
-                        className="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-blue-300 "
-                        onChange={(e) => {
-                          setshowpassword(e.target.checked);
-                        }}
-                      />
-                    </div>
-                    <div className="ml-3 text-sm">
-                      <label className="text-gray-500 ">Show Password</label>
-                    </div>
-                  </div>
-                </div>
+    <section className="bg-slate-300 w-full h-screen">
+      <div className="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen">
 
-                <button
-                  type="submit"
-                  className="w-full text-white cursor-pointer bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center "
-                  disabled={loading}
-                >
-                  {!loading ? "Sign in" : "Loading..."}
-                </button>
-              </form>
+        <h1 className="mb-6 text-2xl font-semibold text-gray-900">
+          Welcome To Login Page
+        </h1>
+
+        <div className="w-full bg-white rounded-lg shadow sm:max-w-md p-8">
+          <h2 className="text-center mb-8 text-xl font-bold text-gray-900">
+            Form Login
+          </h2>
+
+          <form className="space-y-5" onSubmit={handleSignIn}>
+
+            {/* EMAIL */}
+            <div>
+              <label className="block mb-2 text-sm font-medium text-gray-900">
+                Email
+              </label>
+              <input
+                type="email"
+                className="w-full p-2.5 border rounded-lg"
+                placeholder="name@company.com"
+                value={email} // ✅ penting
+                onChange={(e) => setEmail(e.target.value)}
+              />
             </div>
-          </div>
+
+            {/* PASSWORD */}
+            <div>
+              <label className="block mb-2 text-sm font-medium text-gray-900">
+                Password
+              </label>
+              <input
+                type={showPassword ? "text" : "password"}
+                className="w-full p-2.5 border rounded-lg"
+                placeholder="••••••••"
+                value={password} // ✅ penting
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </div>
+
+            {/* SHOW PASSWORD */}
+            <div className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                value={showPassword}
+                onChange={(e) => setShowPassword(e.target.checked)}
+              />
+              <label className="text-sm text-gray-600">
+                Show Password
+              </label>
+            </div>
+
+            {/* BUTTON */}
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-blue-600 text-white py-2.5 rounded-lg hover:bg-blue-700"
+            >
+              {loading ? "Loading..." : "Sign in"}
+            </button>
+
+          </form>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

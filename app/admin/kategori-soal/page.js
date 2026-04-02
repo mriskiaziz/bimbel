@@ -7,7 +7,7 @@ export default function AdminPage() {
     <div className="container">
       <AddDataComponent
         listInput={kategoriSoal}
-        collectionName={`kategoriSoal`}
+        collectionName={`KategoriSoal`}
       />
     </div>
   );

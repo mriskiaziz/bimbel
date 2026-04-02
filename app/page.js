@@ -1,124 +1,153 @@
+//       <button
+//         onClick={() => {
+//           signOut();
+//         }}
+//         className=" cursor-pointer"
+//       >
+//         LOGOUT
+//       </button>
+// import { signOut } from "next-auth/react";
+
 "use client";
-import Image from "next/image";
-import { signOut } from "next-auth/react";
-import { useTheme } from "next-themes";
+import React from "react";
+import {
+  FaUserGraduate,
+  FaBookOpen,
+  FaChartLine,
+  FaClock,
+} from "react-icons/fa";
+import { AiOutlineLogin } from "react-icons/ai";
+import { MdAccessTime } from "react-icons/md";
 
-export default function Home() {
-  const { theme, setTheme } = useTheme();
-
+export default function LandingPage() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <button
-        onClick={() => {
-          signOut();
-        }}
-        className=" cursor-pointer"
-      >
-        LOGOUT
-      </button>
+    <div className="font-sans text-gray-800">
 
-      <button
-        onClick={() => {
-          theme == "dark" ? setTheme("light") : setTheme("dark");
-        }}
-        className=" cursor-pointer"
-      >
-        Thema :{theme}
-      </button>
+      {/* ================= NAVBAR ================= */}
+      <nav className="flex justify-between items-center px-6 py-4 shadow-md">
+        <h1 className="text-xl font-bold text-blue-600 flex items-center gap-2">
+          <FaUserGraduate /> SimuUjian
+        </h1>
 
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.js
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+        <div className="flex items-center gap-6">
+          <a href="#" className="hover:text-blue-600">Home</a>
+          <a href="#" className="hover:text-blue-600">Fitur</a>
+          <a href="#" className="hover:text-blue-600">Harga</a>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
+          <a href="/login" className="bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-blue-700">
+            <AiOutlineLogin /> Login
           </a>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </nav>
+
+      {/* ================= HERO ================= */}
+      <section className="text-center py-20 px-6 bg-blue-50">
+        <h2 className="text-4xl font-bold mb-4">
+          Platform Simulasi Ujian Terbaik
+        </h2>
+
+        <p className="text-gray-600 mb-6 max-w-xl mx-auto">
+          Latihan ujian berbasis CBT dengan soal terbaru, pembahasan lengkap,
+          dan analisis performa untuk membantu kamu lulus lebih cepat.
+        </p>
+
+        <button className="bg-blue-600 text-white px-6 py-3 rounded-xl text-lg hover:bg-blue-700 flex items-center gap-2 mx-auto transition hover:scale-105">
+          <FaBookOpen /> Mulai Sekarang
+        </button>
+      </section>
+
+      {/* ================= FITUR ================= */}
+      <section className="py-16 px-6 text-center">
+        <h3 className="text-3xl font-bold mb-12">Fitur Unggulan</h3>
+
+        <div className="grid md:grid-cols-3 gap-8">
+
+          <div className="p-6 shadow-lg rounded-2xl hover:scale-105 transition">
+            <FaClock className="text-4xl text-blue-600 mx-auto mb-4" />
+            <h4 className="font-semibold text-lg mb-2">
+              Simulasi Real Time
+            </h4>
+            <p className="text-gray-500">
+              Rasakan pengalaman ujian seperti aslinya dengan sistem CBT dan timer otomatis.
+            </p>
+          </div>
+
+          <div className="p-6 shadow-lg rounded-2xl hover:scale-105 transition">
+            <FaBookOpen className="text-4xl text-blue-600 mx-auto mb-4" />
+            <h4 className="font-semibold text-lg mb-2">
+              Pembahasan Lengkap
+            </h4>
+            <p className="text-gray-500">
+              Setiap soal dilengkapi pembahasan detail agar mudah dipahami.
+            </p>
+          </div>
+
+          <div className="p-6 shadow-lg rounded-2xl hover:scale-105 transition">
+            <FaChartLine className="text-4xl text-blue-600 mx-auto mb-4" />
+            <h4 className="font-semibold text-lg mb-2">
+              Analisis & Ranking
+            </h4>
+            <p className="text-gray-500">
+              Pantau perkembangan nilai dan bandingkan dengan peserta lain.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      {/* ================= KEUNGGULAN ================= */}
+      <section className="bg-gray-100 py-16 px-6 text-center">
+        <h3 className="text-3xl font-bold mb-12">Kenapa Pilih Kami?</h3>
+
+        <div className="grid md:grid-cols-3 gap-8">
+
+          <div>
+            <MdAccessTime className="text-4xl text-blue-600 mx-auto mb-3" />
+            <h4 className="font-semibold text-lg">Soal Terupdate</h4>
+            <p className="text-gray-500">
+              Materi selalu mengikuti standar ujian terbaru.
+            </p>
+          </div>
+
+          <div>
+            <FaClock className="text-4xl text-blue-600 mx-auto mb-3" />
+            <h4 className="font-semibold text-lg">Akses Fleksibel</h4>
+            <p className="text-gray-500">
+              Bisa digunakan kapan saja dan dimana saja.
+            </p>
+          </div>
+
+          <div>
+            <FaChartLine className="text-4xl text-blue-600 mx-auto mb-3" />
+            <h4 className="font-semibold text-lg">Harga Terjangkau</h4>
+            <p className="text-gray-500">
+              Cocok untuk semua kalangan pelajar.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      {/* ================= CTA ================= */}
+      <section className="py-20 text-center bg-blue-600 text-white">
+        <h3 className="text-3xl font-bold mb-4">
+          Siap Lulus Ujian Impianmu?
+        </h3>
+
+        <p className="mb-6">
+          Mulai latihan sekarang dan tingkatkan peluang suksesmu!
+        </p>
+
+        <button className="bg-white text-blue-600 px-6 py-3 rounded-xl font-semibold flex items-center gap-2 mx-auto hover:scale-105 transition">
+          <FaUserGraduate /> Daftar Gratis
+        </button>
+      </section>
+
+      {/* ================= FOOTER ================= */}
+      <footer className="text-center py-6 text-gray-500">
+        © 2026 SimuUjian. All rights reserved.
       </footer>
+
     </div>
   );
 }

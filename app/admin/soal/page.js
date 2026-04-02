@@ -102,7 +102,7 @@ export default function AdminPage() {
   };
 
   const handleDeleteItem = async (id) => {
-    await fetch(`/api/akses/data?model=akunPengguna&&id=${id}`, {
+    await fetch(`/api/akses/data?model=soal&&id=${id}`, {
       method: "DELETE",
     });
 

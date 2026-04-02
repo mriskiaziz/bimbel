@@ -23,11 +23,11 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
-    "@prisma/client": "^6.5.0",
+    "@prisma/client": "^6.19.3",
     "@tailwindcss/postcss": "^4",
     "eslint": "^9",
     "eslint-config-next": "15.2.1",
-    "prisma": "^6.5.0",
+    "prisma": "^6.19.3",
     "tailwindcss": "^4"
   },
   "engines": {
